@@ -21,11 +21,11 @@ Other special keys are more advanced and will be discussed in other sections.
 When a file (the addon) is merged into another file (the original), the preprocessor goes key-by-key through the root
 object of the addon.
 
-* If the key does not exist in the original, it modifies the original by inserting the key and its value from the addon.
-* If the key *does* exist in the original:
-  * If both the original and addon store objects at that key, it recursively merges them.
-  * If both the original and addon store arrays at that key, it appends the addon's array to the original's array.
-  * If the types do not match up or if one or both are strings, numbers, or booleans, it throws an error.
+*   If the key does not exist in the original, it modifies the original by inserting the key and its value from the addon.
+*   If the key *does* exist in the original:
+    *   If both the original and addon store objects at that key, it recursively merges them.
+    *   If both the original and addon store arrays at that key, it appends the addon's array to the original's array.
+    *   If the types do not match up or if one or both are strings, numbers, or booleans, it throws an error.
 
 If this is confusing to you, just know that if your file has a field in it that other files do not have, it will be
 added on, no matter how many levels deep you are.
@@ -35,14 +35,14 @@ added on, no matter how many levels deep you are.
 The "world" in this document refers to the data after it has been merged. The world data for CrossCode has the following
 important keys:
 
-- `regions`: Controls the regions that exist in the world. Regions are groups of locations that have similar logic to
-  reach.
-- `chests`, `cutscenes`, `elements`, `quests`: Contain lists of location. They are separated by type of check.
-- `items`: Controls the list of items that exist in the world, including their names and internal game IDs.
-- `itemPools`: Contains various pools of items which may be added to the world wholesale or drawn from
-  probabilistically.
-- `progressiveChains`: Contains lists of progressive items (items that should be given in sequence).
-- `vars`: Contains definitions of variables, which can stand in for conditions that may change between different worlds.
+*   `regions`: Controls the regions that exist in the world. Regions are groups of locations that have similar logic to
+    reach.
+*   `chests`, `cutscenes`, `elements`, `quests`: Contain lists of location. They are separated by type of check.
+*   `items`: Controls the list of items that exist in the world, including their names and internal game IDs.
+*   `itemPools`: Contains various pools of items which may be added to the world wholesale or drawn from
+    probabilistically.
+*   `progressiveChains`: Contains lists of progressive items (items that should be given in sequence).
+*   `vars`: Contains definitions of variables, which can stand in for conditions that may change between different worlds.
 
 ### Regions
 
@@ -51,30 +51,30 @@ connections. Logic modes that currently exist are `linear` and `open`. More may 
 
 Inside of each child of `regions`, the following keys *must* exist:
 
-- `connections`: A list of objects representing paths between regions. `from` is the region the connection comes from,
-  `to` is the region the path leads to, and `condition` is a list of conditions that must be met to access the
-  connection.
-- `exclude`: A list of regions whose locations should not be included in the game. This exists for legacy reasons and
-  should probably be kept empty in new code.
-- `start`: The region where the player starts.
-- `end`: The region where the player's goal resides.
+*   `connections`: A list of objects representing paths between regions. `from` is the region the connection comes from,
+    `to` is the region the path leads to, and `condition` is a list of conditions that must be met to access the
+    connection.
+*   `exclude`: A list of regions whose locations should not be included in the game. This exists for legacy reasons and
+    should probably be kept empty in new code.
+*   `start`: The region where the player starts.
+*   `end`: The region where the player's goal resides.
 
 ### Locations
 
 There are multiple different lists of locations, each tied to a particular method of acquiring the item at that
 location. The types will be enumerated below, but the following are common attributes for each location:
 
-- `region`: An object mapping logic modes to the region the location is found in for that logic mode.
-- `reward`: The list of items acquired from the locations. In versions 0.1 through 0.4, this is used to indicate that
-  the item should be added to the world's pool, but version 0.5 introduces custom item pools, with items that are
-  relevant to every playthrough being hand-picked and filler items being added randomly from pools. This means it is no
-  longer strictly necessary to track which item comes from where, but the length of this list still indicates how many
-  items are given as a reward, and it may be used later, so it should be kept up to date.
+*   `region`: An object mapping logic modes to the region the location is found in for that logic mode.
+*   `reward`: The list of items acquired from the locations. In versions 0.1 through 0.4, this is used to indicate that
+    the item should be added to the world's pool, but version 0.5 introduces custom item pools, with items that are
+    relevant to every playthrough being hand-picked and filler items being added randomly from pools. This means it is no
+    longer strictly necessary to track which item comes from where, but the length of this list still indicates how many
+    items are given as a reward, and it may be used later, so it should be kept up to date.
 
-  It's important to note that reward is a list because sometimes multiple checks will be sent out for completing the
-  same task. This is the case with quests. Currently, no other type of location sends out multiple checks in this way,
-  though it is theoretically possible.
-- `condition`: A list of conditions that must be met to be able to access this location.
+    It's important to note that reward is a list because sometimes multiple checks will be sent out for completing the
+    same task. This is the case with quests. Currently, no other type of location sends out multiple checks in this way,
+    though it is theoretically possible.
+*   `condition`: A list of conditions that must be met to be able to access this location.
 
 Additionally, most locations have a `location` field, which gives internal information about how to find the location in
 game. Quests use their own system for this.
@@ -83,13 +83,13 @@ game. Quests use their own system for this.
 
 Chests have the additional key `clearance`:
 
-- `clearance`: One of `Default`, `Bronze`, `Silver`, or `Gold`. This controls which key is necessary to open the chest.
+*   `clearance`: One of `Default`, `Bronze`, `Silver`, or `Gold`. This controls which key is necessary to open the chest.
 
 The `location` field for chests includes two fields:
 
-- `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
-  `assets/data/maps`, where the chest is located.
-- `mapId`: The value of `.settings.mapId` in the chest's entity data.
+*   `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
+    `assets/data/maps`, where the chest is located.
+*   `mapId`: The value of `.settings.mapId` in the chest's entity data.
 
 #### Cutscenes
 
@@ -105,11 +105,11 @@ Cutscenes have no additional keys.
 
 The `location` value for cutscenes includes three fields:
 
-- `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
-  `assets/data/maps`, where the event takes place.
-- `mapId`: The value of `.settings.mapId` in the data of the entity where the event list is stored.
-- `path`: The period-separated path, leading from the root of the entity data to the event to be replaced. Numbers
-  as a path element indicate the index into the array.
+*   `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
+    `assets/data/maps`, where the event takes place.
+*   `mapId`: The value of `.settings.mapId` in the data of the entity where the event list is stored.
+*   `path`: The period-separated path, leading from the root of the entity data to the event to be replaced. Numbers
+    as a path element indicate the index into the array.
 
 #### Elements
 
@@ -117,11 +117,11 @@ Elements are Heat, Cold, Shock, or Wave. Elements have no additional keys.
 
 The `location` value of elements includes two fields:
 
-- `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
-  `assets/data/maps`, where the element is located.
-- `mapId`: The value of `.settings.mapId` in the entity data for the cutscene which gives the element. All instances of
-  the `SET_PLAYER_CORE` event whose index matches that of an element unlock are replaced with checking the Archipelago
-  location.
+*   `map`: The filename, excluding extensions and with slashes (`/` or `\`) replaced with dots (`.`), inside of
+    `assets/data/maps`, where the element is located.
+*   `mapId`: The value of `.settings.mapId` in the entity data for the cutscene which gives the element. All instances of
+    the `SET_PLAYER_CORE` event whose index matches that of an element unlock are replaced with checking the Archipelago
+    location.
 
 #### Quests
 
@@ -175,13 +175,13 @@ There are a few structures that appear in many places inside the data. They have
 
 Conditions take many forms:
 
-* `[ "item", "$item_name", $quantity ]`: the player must have at least `$quantity` of the item `$item_name` (this only
-  works for progressive items).
-* `[ "location", "$location_name" ]`: the player must be able to reach the location `$location_name`.
-* `[ "quest", "$quest_name" ]`: the player must be able to complete the quest `$quest_name`.
-* `[ "region", "$region_name" ]`: the player must be able to reach the region `$region_name`.
-* `[ "any_element" ]`: the player must have one of the four elements (for instance, to light up a lamp).
-* `[ "var", "$var_name" ]`: the conditions contained by the world's value of the variable `$var_name` must be satisifed.
+*   `[ "item", "$item_name", $quantity ]`: the player must have at least `$quantity` of the item `$item_name` (this only
+    works for progressive items).
+*   `[ "location", "$location_name" ]`: the player must be able to reach the location `$location_name`.
+*   `[ "quest", "$quest_name" ]`: the player must be able to complete the quest `$quest_name`.
+*   `[ "region", "$region_name" ]`: the player must be able to reach the region `$region_name`.
+*   `[ "any_element" ]`: the player must have one of the four elements (for instance, to light up a lamp).
+*   `[ "var", "$var_name" ]`: the conditions contained by the world's value of the variable `$var_name` must be satisifed.
 
 By default, you have to meet all the conditions in the condition list. If you want to have an either or scenario, you
 can use `[ "or", $condition1, $condition2]` for that.
@@ -190,6 +190,6 @@ can use `[ "or", $condition1, $condition2]` for that.
 
 Items given to the player (primarily due to being received as rewards) come in a few different varieties as well:
 
-* `[ "item", "$item_name", $amount ]`: The item gives `$amount` instances of the item `$item_name`.
-* `[ "element", "$element_name" ]`: The item bestows the ability to use the element `$element_name`.
-* `[ "sp_upgrade" ]`: The item increases the player's SP cap by 4.
+*   `[ "item", "$item_name", $amount ]`: The item gives `$amount` instances of the item `$item_name`.
+*   `[ "element", "$element_name" ]`: The item bestows the ability to use the element `$element_name`.
+*   `[ "sp_upgrade" ]`: The item increases the player's SP cap by 4.

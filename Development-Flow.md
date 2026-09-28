@@ -16,7 +16,7 @@ that need to be discussed.
 
 ## `CCMultiworldRandomizer`
 
-* **Link:** https://github.com/CodeTriangle/CCMultiworldRandomizer
+*   **Link:** https://github.com/CodeTriangle/CCMultiworldRandomizer
 
 This is the main repository
 providing code and assets for the mod
@@ -30,7 +30,7 @@ It contains the logic for the randomizer
 and some information on items
 and other random details.
 This is documented in more detail
-in [the Data-Format wiki page](./Data-Format),
+in [the Data-Format wiki page](Data-Format),
 although that page is
 a work in progress.
 
@@ -40,23 +40,23 @@ The output data, `data/out`,
 is created by the [Code Generator](#code-generator)
 and has three files:
 
-* `data.json` has certain attributes
-  used by the mod during runtime
-  including the links between
-  location IDs
-  and their locations in-game,
-  item descriptions,
-  and chest marker locations.
-* `items.json` caches item IDs
-  so that subsequent generations
-  still use the same item IDs.
-* `locations.json` caches location IDs
-  so that subsequent generations
-  still use the same location IDs.
+*   `data.json` has certain attributes
+    used by the mod during runtime
+    including the links between
+    location IDs
+    and their locations in-game,
+    item descriptions,
+    and chest marker locations.
+*   `items.json` caches item IDs
+    so that subsequent generations
+    still use the same item IDs.
+*   `locations.json` caches location IDs
+    so that subsequent generations
+    still use the same location IDs.
 
 ## `CodeTriangle/Archipelago`
 
-* **Link:** https://github.com/CodeTriangle/Archipelago
+*   **Link:** https://github.com/CodeTriangle/Archipelago
 
 This is my fork of the Archipelago project
 with all of the code required
@@ -94,7 +94,7 @@ is in `worlds/crosscode/codegen`.
 
 ## `ccap-yamls`
 
-* **Link:** https://github.com/CodeTriangle/ccap-yamls
+*   **Link:** https://github.com/CodeTriangle/ccap-yamls
 
 Various sets of YAMLs that I use
 to prove generation
@@ -188,12 +188,12 @@ of unnecessary manual labor,
 so use symlinks if possible.
 Do the following:
 
-* Symlink `CCMultiworldRandomizer/data/in`
-  to `worlds/crosscode/data/in`
-* Symlink `CCMultiworldRandomizer/data/out`
-  to `worlds/crosscode/data/out`
-* Symlink `CrossCode/assets`
-  to `worlds/crosscode/data/assets`
+*   Symlink `CCMultiworldRandomizer/data/in`
+    to `worlds/crosscode/data/in`
+*   Symlink `CCMultiworldRandomizer/data/out`
+    to `worlds/crosscode/data/out`
+*   Symlink `CrossCode/assets`
+    to `worlds/crosscode/data/assets`
 
 The original CrossCode files
 are necessary for this step
@@ -250,6 +250,7 @@ you will need to generate them.
 
 To create a ccmod,
 run the following:
+
 ```javascript
 npm run bundle
 ```

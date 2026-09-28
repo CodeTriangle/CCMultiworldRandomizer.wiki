@@ -33,11 +33,12 @@ Install [CCLoader2](https://wiki.c2dl.info/CCLoader). CCLoader comes with a cust
 be used to install CCMultiworldRandomizer and its dependencies.
 
 Open CrossCode and do the following:
-* Open the Mod Manager menu from the title screen.
-* Search or scroll through the mod list until you find the mod labeled **Multiworld randomizer by CodeTriangle** with
-  the Archipelago logo as its icon.
-* Select the mod and install it using the button listed at the bottom of the screen.
-* You will be prompted to restart the game. Do that.
+
+*   Open the Mod Manager menu from the title screen.
+*   Search or scroll through the mod list until you find the mod labeled **Multiworld randomizer by CodeTriangle** with
+    the Archipelago logo as its icon.
+*   Select the mod and install it using the button listed at the bottom of the screen.
+*   You will be prompted to restart the game. Do that.
 
 ## Generating a Multiworld
 
@@ -64,11 +65,12 @@ up-to-date to support CrossCode.
 ## Joining a Multiworld
 
 Now that you have a multiworld generated and hosted, you can start a new save file.
-* Use the Game Start option. This should bring you to the Archipelago console screen.
-* On the right of this menu, select the topmost button to set your connection details. Follow the tooltips if the
-  terminology confuses you.
-* After connecting, return to the Archipelago console and enter the New Game+ menu. Select your perks.
-* Click "Begin Adventure" to start.
+
+*   Use the Game Start option. This should bring you to the Archipelago console screen.
+*   On the right of this menu, select the topmost button to set your connection details. Follow the tooltips if the
+    terminology confuses you.
+*   After connecting, return to the Archipelago console and enter the New Game+ menu. Select your perks.
+*   Click "Begin Adventure" to start.
 
 You will know if the mod is working when you get to space for the first time and you don't recieve the Disc of Insight
 and Green Leaf Shade as expected. Instead, you should see a prompt in the top-right notifying you of what was actually
@@ -116,13 +118,13 @@ With that out of the way, you have several options:
 
 ### Ask on the CrossCode Beta Testing server
 
-1. Join our [testing discord server](https://discord.gg/ZSWfgQdfGr).
-2. Make sure you can see the #bug-report forum.
-3. Create a new thread in that forum, following all the rules for posting. These include but are not limited to:
-   * Software versions of all software involved.
-   * What you did leading up to the issue.
-   * The *expected* behavior.
-   * The *actual* behavior (in enough detail that I could feasibly reproduce it).
+1.  Join our [testing discord server](https://discord.gg/ZSWfgQdfGr).
+2.  Make sure you can see the #bug-report forum.
+3.  Create a new thread in that forum, following all the rules for posting. These include but are not limited to:
+    *   Software versions of all software involved.
+    *   What you did leading up to the issue.
+    *   The *expected* behavior.
+    *   The *actual* behavior (in enough detail that I could feasibly reproduce it).
 
 I'm pretty active on Discord, so I should see your message within a few hours. For bugs that have a quick fix, I have
 generally been able to address them within a week. For more sophisticated bugs or for bugs that I suspect are hidden in
